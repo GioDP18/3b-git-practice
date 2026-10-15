@@ -2,7 +2,7 @@ name: CI Syntax Check
 
 on:
   pull_request:
-    branche:
+    branches:
       - main
 
 permissions:
