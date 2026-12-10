@@ -1,9 +1,17 @@
+<<<<<<< HEAD
 name: CI Syntax Check
 
 on:
   pull_request:
     branches:
       - main
+=======
+name: CI
+
+on:
+  push:
+  pull_request:
+>>>>>>> 0d6f92bb7bcad21a4e25fdd9ab1a8010d3a7e882
 
 permissions:
   contents: read
@@ -12,6 +20,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+<<<<<<< HEAD
   steps:
     - name: Checkoutrepository
       uses: actions/checkout@v4
@@ -26,3 +35,19 @@ jobs:
 
     - name: Run application
       run: python index.py
+=======
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Check Python Syntax
+        run: python -m compileall -q .
+
+      - name: Run application
+        run: python index.py
+>>>>>>> 0d6f92bb7bcad21a4e25fdd9ab1a8010d3a7e882
